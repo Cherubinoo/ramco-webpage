@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About - {{ homepage.institute_name }}{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <h1>About RIT</h1>
+        <p>Excellence in Engineering Education Since Inception</p>
+    </div>
+</section>
+
+<!-- About Content -->
+<section class="about-detail">
+    <div class="container">
+        {% if homepage %}
+        <div class="about-content">
+            <div class="about-text">
+                <h2>{{ homepage.about_heading }}</h2>
+                <p>{{ homepage.about_paragraph_1 }}</p>
+                <p>{{ homepage.about_paragraph_2 }}</p>
+            </div>
+        </div>
+        
+        <!-- Vision & Mission -->
+        <div class="vm-section" id="vision">
+            <div class="vm-grid">
+                <div class="vm-card">
+                    <div class="vm-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>{{ homepage.vision_heading }}</h3>
+                    <p>{{ homepage.vision_text }}</p>
+                </div>
+                <div class="vm-card">
+                    <div class="vm-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>{{ homepage.mission_heading }}</h3>
+                    <p>{{ homepage.mission_intro }}</p>
+                    <ul class="mission-points">
+                        <li>{{ homepage.mission_point_1 }}</li>
+                        <li>{{ homepage.mission_point_2 }}</li>
+                        <li>{{ homepage.mission_point_3 }}</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<style>
+.page-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--dark-blue));
+    color: var(--white);
+    padding: 100px 0 60px;
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.about-detail {
+    padding: 80px 0;
+}
+
+.about-text {
+    max-width: 900px;
+    margin: 0 auto 60px;
+}
+
+.about-text h2 {
+    font-size: 36px;
+    margin-bottom: 30px;
+    color: var(--text-dark);
+}
+
+.about-text p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--text-light);
+    margin-bottom: 20px;
+}
+
+.vm-section {
+    margin-top: 60px;
+}
+</style>
+{% endblock %}

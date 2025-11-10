@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}News & Events - RIT{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>News & Events</h1>
+        <p>Stay Updated with Latest Happenings</p>
+    </div>
+</section>
+
+<section class="news-list-section">
+    <div class="container">
+        <div class="news-grid">
+            {% for item in news %}
+            <div class="news-card">
+                {% if item.image %}
+                <img src="{{ item.image.url }}" alt="{{ item.title }}">
+                {% else %}
+                <img src="https://via.placeholder.com/400x250?text=News" alt="{{ item.title }}">
+                {% endif %}
+                <div class="news-card-content">
+                    <span class="news-badge">{{ item.event_type }}</span>
+                    <span class="news-date"><i class="fas fa-calendar"></i> {{ item.date|date:"M d, Y" }}</span>
+                    {% if item.department %}
+                    <span class="dept-tag">{{ item.department.short_name }}</span>
+                    {% endif %}
+                    <h3>{{ item.title }}</h3>
+                    <p>{{ item.description|truncatewords:30 }}</p>
+                    <a href="{% url 'core:news_detail' item.slug %}" class="news-link">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            {% empty %}
+            <p>No news or events available.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<style>
+.page-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--dark-blue));
+    color: var(--white);
+    padding: 100px 0 60px;
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.news-list-section {
+    padding: 80px 0;
+}
+
+.dept-tag {
+    display: inline-block;
+    padding: 5px 15px;
+    background: var(--secondary-color);
+    color: var(--white);
+    border-radius: 20px;
+    font-size: 12px;
+    margin-left: 10px;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Departments - RIT{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <h1>Our Departments</h1>
+        <p>World-class engineering education across multiple disciplines</p>
+    </div>
+</section>
+
+<!-- Departments List -->
+<section class="departments-list-section">
+    <div class="container">
+        <div class="departments-grid">
+            {% for dept in departments %}
+            <div class="dept-card">
+                {% if dept.banner_image %}
+                <img src="{{ dept.banner_image.url }}" alt="{{ dept.name }}">
+                {% else %}
+                <img src="https://via.placeholder.com/400x250?text={{ dept.short_name }}" alt="{{ dept.name }}">
+                {% endif %}
+                <div class="dept-card-content">
+                    <span class="dept-badge">{{ dept.short_name }}</span>
+                    {% if dept.is_nba_accredited %}
+                    <span class="nba-badge"><i class="fas fa-certificate"></i> NBA Accredited</span>
+                    {% endif %}
+                    <h3>{{ dept.name }}</h3>
+                    <p>{{ dept.description|truncatewords:25 }}</p>
+                    <div class="dept-info">
+                        <span><i class="fas fa-user-tie"></i> HOD: {{ dept.hod_name }}</span>
+                        <span><i class="fas fa-users"></i> Intake: {{ dept.intake }}</span>
+                    </div>
+                    <a href="{% url 'core:department_detail' dept.slug %}" class="btn btn-primary btn-sm">
+                        Explore Department <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <p>No departments available.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<style>
+.page-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--dark-blue));
+    color: var(--white);
+    padding: 100px 0 60px;
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.departments-list-section {
+    padding: 80px 0;
+}
+
+.dept-badge {
+    display: inline-block;
+    padding: 5px 15px;
+    background: var(--primary-color);
+    color: var(--white);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.nba-badge {
+    display: inline-block;
+    padding: 5px 15px;
+    background: var(--secondary-color);
+    color: var(--white);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-left: 10px;
+}
+
+.dept-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 20px 0;
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+.dept-info i {
+    margin-right: 8px;
+    color: var(--primary-color);
+}
+</style>
+{% endblock %}

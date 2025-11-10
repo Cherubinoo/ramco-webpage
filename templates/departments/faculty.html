@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Faculty - {{ department.name }} - RIT{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>{{ department.name }}</h1>
+        <p>Our Faculty Members</p>
+    </div>
+</section>
+
+<section class="faculty-list-section">
+    <div class="container">
+        <div class="faculty-grid-full">
+            {% for member in faculty %}
+            <div class="faculty-card-full">
+                {% if member.photo %}
+                <img src="{{ member.photo.url }}" alt="{{ member.name }}">
+                {% else %}
+                <img src="https://via.placeholder.com/200x200?text={{ member.name|slice:':1' }}" alt="{{ member.name }}">
+                {% endif %}
+                <div class="faculty-info">
+                    <h3>{{ member.name }}</h3>
+                    <p class="designation">{{ member.designation }}</p>
+                    <p class="qualification">{{ member.qualification }}</p>
+                    <p><strong>Experience:</strong> {{ member.experience_years }} years</p>
+                    <p><strong>Area of Interest:</strong> {{ member.area_of_interest }}</p>
+                    {% if member.nptel_certified %}
+                    <span class="badge">NPTEL Certified</span>
+                    {% endif %}
+                    <p><strong>Publications:</strong> {{ member.publication_count }}</p>
+                    {% if member.email %}
+                    <p><i class="fas fa-envelope"></i> {{ member.email }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <p>No faculty members available.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<style>
+.page-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--dark-blue));
+    color: var(--white);
+    padding: 100px 0 60px;
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.faculty-list-section {
+    padding: 80px 0;
+}
+
+.faculty-grid-full {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+.faculty-card-full {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    display: flex;
+    gap: 25px;
+}
+
+.faculty-card-full img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.faculty-info h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.designation {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.qualification {
+    color: var(--text-light);
+    margin-bottom: 15px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 5px 15px;
+    background: var(--secondary-color);
+    color: var(--white);
+    border-radius: 20px;
+    font-size: 12px;
+    margin: 10px 0;
+}
+</style>
+{% endblock %}

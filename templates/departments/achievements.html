@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Achievements - {{ department.name }} - RIT{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>{{ department.name }}</h1>
+        <p>Achievements & Awards</p>
+    </div>
+</section>
+
+<section class="achievements-section">
+    <div class="container">
+        {% regroup achievements by year as year_list %}
+        {% for year in year_list %}
+        <div class="year-section">
+            <h2>{{ year.grouper }}</h2>
+            <div class="achievements-grid">
+                {% for achievement in year.list %}
+                <div class="achievement-card">
+                    <span class="category-badge">{{ achievement.category }}</span>
+                    <h3>{{ achievement.award_name }}</h3>
+                    <p class="recipient"><strong>{{ achievement.recipient }}</strong></p>
+                    <p>{{ achievement.details }}</p>
+                    {% if achievement.rank %}
+                    <p class="rank">Rank: {{ achievement.rank }}</p>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% empty %}
+        <p>No achievements available for this department.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<style>
+.page-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--dark-blue));
+    color: var(--white);
+    padding: 100px 0 60px;
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.achievements-section {
+    padding: 80px 0;
+}
+
+.year-section {
+    margin-bottom: 60px;
+}
+
+.year-section h2 {
+    font-size: 36px;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+.achievement-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.category-badge {
+    display: inline-block;
+    padding: 5px 15px;
+    background: var(--primary-color);
+    color: var(--white);
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.achievement-card h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.recipient {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.rank {
+    color: var(--secondary-color);
+    font-weight: 600;
+    margin-top: 10px;
+}
+</style>
+{% endblock %}

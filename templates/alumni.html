@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Alumni - RIT{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Alumni</h1>
+        <p>Success Stories of Our Graduates</p>
+    </div>
+</section>
+
+<section class="alumni-section">
+    <div class="container">
+        <div class="alumni-grid">
+            {% for story in stories %}
+            <div class="alumni-card">
+                {% if story.photo %}
+                <img src="{{ story.photo.url }}" alt="{{ story.name }}">
+                {% else %}
+                <img src="https://via.placeholder.com/200x200?text={{ story.name|slice:':1' }}" alt="{{ story.name }}">
+                {% endif %}
+                <div class="alumni-info">
+                    <h3>{{ story.name }}</h3>
+                    <p class="batch">Batch of {{ story.batch_year }}</p>
+                    {% if story.department %}
+                    <p class="department">{{ story.department.short_name }}</p>
+                    {% endif %}
+                    <p class="company"><i class="fas fa-building"></i> {{ story.current_company }}</p>
+                    {% if story.designation %}
+                    <p class="designation">{{ story.designation }}</p>
+                    {% endif %}
+                    <p class="testimonial">"{{ story.testimonial }}"</p>
+                </div>
+            </div>
+            {% empty %}
+            <p>No alumni stories available.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<style>
+.page-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--dark-blue));
+    color: var(--white);
+    padding: 100px 0 60px;
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.alumni-section {
+    padding: 80px 0;
+}
+
+.alumni-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+.alumni-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.alumni-card img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 20px;
+}
+
+.alumni-info h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.batch {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.department {
+    color: var(--text-light);
+    margin-bottom: 15px;
+}
+
+.company {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.designation {
+    color: var(--text-light);
+    margin-bottom: 15px;
+}
+
+.testimonial {
+    font-style: italic;
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-top: 15px;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,231 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Placements - RIT{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <h1>Placements</h1>
+        <p>Building Successful Careers</p>
+    </div>
+</section>
+
+<!-- Placement Stats -->
+<section class="placement-stats">
+    <div class="container">
+        {% for record in records|slice:":1" %}
+        <div class="stats-highlight">
+            <div class="stat-box">
+                <h2>{{ record.placement_percentage }}%</h2>
+                <p>Placement Rate</p>
+            </div>
+            <div class="stat-box">
+                <h2>{{ record.highest_package }} LPA</h2>
+                <p>Highest Package</p>
+            </div>
+            <div class="stat-box">
+                <h2>{{ record.average_package }} LPA</h2>
+                <p>Average Package</p>
+            </div>
+            <div class="stat-box">
+                <h2>{{ record.companies_visited }}+</h2>
+                <p>Companies Visited</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Placement Records -->
+<section class="placement-records">
+    <div class="container">
+        <h2>Placement Statistics</h2>
+        <div class="records-grid">
+            {% for record in records %}
+            <div class="record-card">
+                <h3>{{ record.academic_year }}</h3>
+                <div class="record-details">
+                    <div class="record-item">
+                        <span class="label">Total Students:</span>
+                        <span class="value">{{ record.total_students }}</span>
+                    </div>
+                    <div class="record-item">
+                        <span class="label">Students Placed:</span>
+                        <span class="value">{{ record.students_placed }}</span>
+                    </div>
+                    <div class="record-item">
+                        <span class="label">Placement %:</span>
+                        <span class="value highlight">{{ record.placement_percentage }}%</span>
+                    </div>
+                    <div class="record-item">
+                        <span class="label">Highest Package:</span>
+                        <span class="value">{{ record.highest_package }} LPA</span>
+                    </div>
+                    <div class="record-item">
+                        <span class="label">Average Package:</span>
+                        <span class="value">{{ record.average_package }} LPA</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Recruiters -->
+{% if recruiters %}
+<section class="recruiters-section">
+    <div class="container">
+        <h2>Our Recruiters</h2>
+        <div class="recruiters-grid">
+            {% for recruiter in recruiters %}
+            <div class="recruiter-card">
+                {% if recruiter.logo %}
+                <img src="{{ recruiter.logo.url }}" alt="{{ recruiter.name }}">
+                {% else %}
+                <div class="recruiter-placeholder">{{ recruiter.name }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<style>
+.page-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--dark-blue));
+    color: var(--white);
+    padding: 100px 0 60px;
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.placement-stats {
+    padding: 80px 0;
+    background: var(--bg-light);
+}
+
+.stats-highlight {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+}
+
+.stat-box {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.stat-box h2 {
+    font-size: 48px;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.placement-records {
+    padding: 80px 0;
+}
+
+.placement-records h2 {
+    font-size: 36px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.records-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+.record-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.record-card h3 {
+    font-size: 24px;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.record-details {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.record-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.record-item .label {
+    color: var(--text-light);
+}
+
+.record-item .value {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.record-item .value.highlight {
+    color: var(--secondary-color);
+}
+
+.recruiters-section {
+    padding: 80px 0;
+    background: var(--bg-light);
+}
+
+.recruiters-section h2 {
+    font-size: 36px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.recruiters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+}
+
+.recruiter-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 120px;
+}
+
+.recruiter-card img {
+    max-width: 150px;
+    max-height: 80px;
+    object-fit: contain;
+}
+
+.recruiter-placeholder {
+    font-weight: 600;
+    color: var(--text-dark);
+    text-align: center;
+}
+</style>
+{% endblock %}

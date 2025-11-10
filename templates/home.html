@@ -1,0 +1,283 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ homepage.institute_name }} - Home{% endblock %}
+
+{% block content %}
+{% if announcements %}
+<!-- Announcements Ticker -->
+<section class="announcements-ticker">
+    <div class="container">
+        <div class="ticker-wrap">
+            <span class="ticker-label"><i class="fas fa-bullhorn"></i> Announcements:</span>
+            <div class="ticker">
+                <ul>
+                    {% for a in announcements %}
+                    <li>
+                        {% if a.is_important %}<span class="tag">Important</span>{% endif %}
+                        {% if a.link %}
+                        <a href="{{ a.link }}" target="_blank">{{ a.title }}</a>
+                        {% else %}
+                        <a href="{% url 'core:announcements_list' %}">{{ a.title }}</a>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <a class="ticker-viewall" href="{% url 'core:announcements_list' %}">View all</a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Hero Section with Video Background -->
+<section class="hero">
+    <div class="hero-overlay"></div>
+    <video autoplay muted loop playsinline class="hero-video">
+        <source src="/media/videos/rit-campus.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title animate-fade-in">{{ homepage.hero_title|default:"Welcome to Ramco Institute of Technology" }}</h1>
+            <p class="hero-subtitle animate-fade-in-delay">{{ homepage.hero_subtitle|default:"Excellence in Engineering Education" }}</p>
+            <div class="hero-buttons animate-fade-in-delay-2">
+                <a href="{% url 'core:about' %}" class="btn btn-primary">Explore RIT</a>
+                <a href="{% url 'core:contact' %}" class="btn btn-secondary">Contact Us</a>
+            </div>
+        </div>
+    </div>
+    <div class="hero-scroll">
+        <i class="fas fa-chevron-down"></i>
+    </div>
+</section>
+
+<!-- Quick Links moved below About -->
+
+
+<!-- About Section -->
+{% if homepage %}
+<section class="about-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>{{ homepage.about_heading }}</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="about-content">
+            <div class="about-text">
+                <p>{{ homepage.about_paragraph_1 }}</p>
+                <p>{{ homepage.about_paragraph_2 }}</p>
+                <a href="{% url 'core:about' %}" class="btn btn-primary">Learn More</a>
+            </div>
+            <div class="about-image">
+                <img src="{% static 'images/campus.jpg' %}" alt="RIT Campus" onerror="this.src='https://via.placeholder.com/600x400?text=RIT+Campus'">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Links Cards (moved below About) -->
+<section class="quick-links">
+    <div class="container">
+        <div class="cards-grid">
+            {% for card in cards %}
+            <div class="card card-hover">
+                <div class="card-icon">
+                    <i class="fas {{ card.icon|default:'fa-graduation-cap' }}"></i>
+                </div>
+                <h3>{{ card.title }}</h3>
+                {% if card.subtitle %}
+                <p class="card-subtitle">{{ card.subtitle }}</p>
+                {% endif %}
+                <a href="{{ card.link_url }}" class="card-link">
+                    {{ card.link_text }} <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    
+</section>
+
+<!-- Vision & Mission -->
+<section class="vision-mission">
+    <div class="container">
+        <div class="vm-grid">
+            <div class="vm-card">
+                <div class="vm-icon">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <h3>{{ homepage.vision_heading }}</h3>
+                <p>{{ homepage.vision_text }}</p>
+            </div>
+            <div class="vm-card">
+                <div class="vm-icon">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <h3>{{ homepage.mission_heading }}</h3>
+                <p>{{ homepage.mission_intro }}</p>
+                <ul class="mission-points">
+                    <li>{{ homepage.mission_point_1 }}</li>
+                    <li>{{ homepage.mission_point_2 }}</li>
+                    <li>{{ homepage.mission_point_3 }}</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Departments Section -->
+<section class="departments-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Our Departments</h2>
+            <div class="section-divider"></div>
+            <p>Explore our world-class engineering departments</p>
+        </div>
+        <div class="departments-grid">
+            {% for dept in departments %}
+            <div class="dept-card">
+                {% if dept.banner_image %}
+                <img src="{{ dept.banner_image.url }}" alt="{{ dept.name }}">
+                {% else %}
+                <img src="https://via.placeholder.com/400x250?text={{ dept.short_name }}" alt="{{ dept.name }}">
+                {% endif %}
+                <div class="dept-card-content">
+                    <h3>{{ dept.name }}</h3>
+                    <p>{{ dept.description|truncatewords:20 }}</p>
+                    <a href="{% url 'core:department_detail' dept.slug %}" class="btn btn-sm">Explore <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center">
+            <a href="{% url 'core:departments_list' %}" class="btn btn-primary">View All Departments</a>
+        </div>
+    </div>
+</section>
+
+<!-- News & Events -->
+<section class="news-events-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Latest News & Events</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="news-grid">
+            {% for news in news_events %}
+            <div class="news-card">
+                {% if news.image %}
+                <img src="{{ news.image.url }}" alt="{{ news.title }}">
+                {% else %}
+                <img src="https://via.placeholder.com/400x250?text=News" alt="{{ news.title }}">
+                {% endif %}
+                <div class="news-card-content">
+                    <span class="news-badge">{{ news.event_type }}</span>
+                    <span class="news-date"><i class="fas fa-calendar"></i> {{ news.date|date:"M d, Y" }}</span>
+                    <h3>{{ news.title }}</h3>
+                    <p>{{ news.description|truncatewords:15 }}</p>
+                    <a href="{% url 'core:news_detail' news.slug %}" class="news-link">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center">
+            <a href="{% url 'core:news_events' %}" class="btn btn-primary">View All News</a>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3 class="stat-number" data-target="5000">0</h3>
+                <p>Students</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <h3 class="stat-number" data-target="200">0</h3>
+                <p>Faculty Members</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <h3 class="stat-number" data-target="7">0</h3>
+                <p>Departments</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h3 class="stat-number" data-target="90">0</h3>
+                <p>Placement %</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <h2>Ready to Join RIT?</h2>
+            <p>Start your journey towards excellence in engineering education</p>
+            <a href="{% url 'core:contact' %}" class="btn btn-light">Apply Now</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Animate stats on scroll
+const observerOptions = {
+    threshold: 0.5
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            animateStats();
+            observer.unobserve(entry.target);
+        }
+    });
+}, observerOptions);
+
+const statsSection = document.querySelector('.stats-section');
+if (statsSection) {
+    observer.observe(statsSection);
+}
+
+function animateStats() {
+    const statNumbers = document.querySelectorAll('.stat-number');
+    statNumbers.forEach(stat => {
+        const target = parseInt(stat.getAttribute('data-target'));
+        const duration = 2000;
+        const increment = target / (duration / 16);
+        let current = 0;
+        
+        const updateStat = () => {
+            current += increment;
+            if (current < target) {
+                stat.textContent = Math.floor(current);
+                requestAnimationFrame(updateStat);
+            } else {
+                stat.textContent = target;
+            }
+        };
+        
+        updateStat();
+    });
+}
+</script>
+{% endblock %}

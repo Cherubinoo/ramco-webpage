@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Infrastructure - RIT{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Infrastructure</h1>
+        <p>State-of-the-Art Facilities</p>
+    </div>
+</section>
+
+<section class="infrastructure-section">
+    <div class="container">
+        <div class="infrastructure-grid">
+            {% for facility in facilities %}
+            <div class="facility-card">
+                {% if facility.image %}
+                <img src="{{ facility.image.url }}" alt="{{ facility.name }}">
+                {% else %}
+                <img src="https://via.placeholder.com/400x250?text={{ facility.name }}" alt="{{ facility.name }}">
+                {% endif %}
+                <div class="facility-content">
+                    <h3>{{ facility.name }}</h3>
+                    {% if facility.capacity %}
+                    <p class="capacity"><i class="fas fa-users"></i> Capacity: {{ facility.capacity }}</p>
+                    {% endif %}
+                    <p><strong>Features:</strong> {{ facility.features }}</p>
+                    <p><strong>Usage:</strong> {{ facility.usage }}</p>
+                    {% if facility.description %}
+                    <p>{{ facility.description }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <p>No infrastructure information available.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<style>
+.page-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--dark-blue));
+    color: var(--white);
+    padding: 100px 0 60px;
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.infrastructure-section {
+    padding: 80px 0;
+}
+
+.infrastructure-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 30px;
+}
+
+.facility-card {
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.facility-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.facility-content {
+    padding: 30px;
+}
+
+.facility-content h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.capacity {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.facility-content p {
+    margin-bottom: 10px;
+    line-height: 1.8;
+}
+</style>
+{% endblock %}

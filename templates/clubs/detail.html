@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ club.name }} - {{ department.name }} - RIT{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>{{ club.name }}</h1>
+        <p>{{ department.name }}</p>
+    </div>
+</section>
+
+<section class="club-detail">
+    <div class="container">
+        <div class="club-info">
+            {% if club.logo %}
+            <img src="{{ club.logo.url }}" alt="{{ club.name }}" class="club-logo">
+            {% endif %}
+            <h2>About {{ club.name }}</h2>
+            <p>{{ club.description }}</p>
+        </div>
+        
+        {% if events %}
+        <div class="club-events">
+            <h2>Events & Activities</h2>
+            <div class="events-grid">
+                {% for event in events %}
+                <div class="event-card">
+                    {% if event.image %}
+                    <img src="{{ event.image.url }}" alt="{{ event.name }}">
+                    {% else %}
+                    <img src="https://via.placeholder.com/400x250?text=Event" alt="{{ event.name }}">
+                    {% endif %}
+                    <div class="event-content">
+                        <span class="event-date"><i class="fas fa-calendar"></i> {{ event.date|date:"M d, Y" }}</span>
+                        <h3>{{ event.name }}</h3>
+                        {% if event.description %}
+                        <p>{{ event.description }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<style>
+.page-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--dark-blue));
+    color: var(--white);
+    padding: 100px 0 60px;
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.club-detail {
+    padding: 80px 0;
+}
+
+.club-info {
+    max-width: 900px;
+    margin: 0 auto 60px;
+    text-align: center;
+}
+
+.club-logo {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    margin: 0 auto 30px;
+}
+
+.club-info h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.club-info p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--text-light);
+}
+
+.club-events {
+    margin-top: 60px;
+}
+
+.club-events h2 {
+    font-size: 32px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+.event-card {
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.event-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.event-content {
+    padding: 25px;
+}
+
+.event-date {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.event-content h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,350 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ department.name }} - RIT{% endblock %}
+
+{% block content %}
+<!-- Department Header -->
+<section class="dept-header">
+    <div class="container">
+        <div class="dept-header-content">
+            <div>
+                <span class="dept-badge">{{ department.short_name }}</span>
+                {% if department.is_nba_accredited %}
+                <span class="nba-badge"><i class="fas fa-certificate"></i> NBA Accredited</span>
+                {% endif %}
+                <h1>{{ department.name }}</h1>
+                <p>{{ department.description }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HOD Message -->
+<section class="hod-section">
+    <div class="container">
+        <div class="hod-content">
+            {% if department.hod_photo %}
+            <img src="{{ department.hod_photo.url }}" alt="{{ department.hod_name }}" class="hod-photo">
+            {% else %}
+            <img src="https://via.placeholder.com/200x200?text=HOD" alt="{{ department.hod_name }}" class="hod-photo">
+            {% endif %}
+            <div class="hod-info">
+                <h3>Head of Department</h3>
+                <h2>{{ department.hod_name }}</h2>
+                <p>{{ department.program_name }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Vision & Mission -->
+<section class="dept-vm">
+    <div class="container">
+        <div class="vm-grid">
+            <div class="vm-card">
+                <div class="vm-icon">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <h3>Vision</h3>
+                <p>{{ department.vision }}</p>
+            </div>
+            <div class="vm-card">
+                <div class="vm-icon">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <h3>Mission</h3>
+                <ul class="mission-points">
+                    <li>{{ department.mission_1 }}</li>
+                    {% if department.mission_2 %}<li>{{ department.mission_2 }}</li>{% endif %}
+                    {% if department.mission_3 %}<li>{{ department.mission_3 }}</li>{% endif %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Program Details -->
+<section class="program-section">
+    <div class="container">
+        <h2>Program Offered</h2>
+        <div class="program-card">
+            <h3>{{ department.program_name }}</h3>
+            <p><strong>Intake:</strong> {{ department.intake }} students</p>
+            {% if department.established_year %}
+            <p><strong>Established:</strong> {{ department.established_year }}</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Labs -->
+{% if labs %}
+<section class="labs-section">
+    <div class="container">
+        <h2>Laboratories</h2>
+        <div class="labs-grid">
+            {% for lab in labs %}
+            <div class="lab-card">
+                <i class="fas fa-flask"></i>
+                <h4>{{ lab.name }}</h4>
+                {% if lab.description %}
+                <p>{{ lab.description }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Value Added Courses -->
+{% if courses %}
+<section class="courses-section">
+    <div class="container">
+        <h2>Value Added Courses</h2>
+        <div class="courses-list">
+            {% for course in courses %}
+            <div class="course-item">
+                <h4>{{ course.name }}</h4>
+                <p><strong>Partner:</strong> {{ course.partner }} | <strong>Year:</strong> {{ course.year }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Faculty -->
+{% if faculty %}
+<section class="faculty-section">
+    <div class="container">
+        <h2>Our Faculty</h2>
+        <div class="faculty-grid">
+            {% for member in faculty|slice:":6" %}
+            <div class="faculty-card">
+                {% if member.photo %}
+                <img src="{{ member.photo.url }}" alt="{{ member.name }}">
+                {% else %}
+                <img src="https://via.placeholder.com/200x200?text={{ member.name|slice:':1' }}" alt="{{ member.name }}">
+                {% endif %}
+                <h4>{{ member.name }}</h4>
+                <p class="designation">{{ member.designation }}</p>
+                <p class="qualification">{{ member.qualification }}</p>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center">
+            <a href="{% url 'core:faculty_list' department.slug %}" class="btn btn-primary">View All Faculty</a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Achievements -->
+{% if achievements %}
+<section class="achievements-section">
+    <div class="container">
+        <h2>Recent Achievements</h2>
+        <div class="achievements-list">
+            {% for achievement in achievements|slice:":5" %}
+            <div class="achievement-item">
+                <span class="achievement-year">{{ achievement.year }}</span>
+                <div class="achievement-content">
+                    <h4>{{ achievement.award_name }}</h4>
+                    <p><strong>{{ achievement.recipient }}</strong> - {{ achievement.category }}</p>
+                    <p>{{ achievement.details }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center">
+            <a href="{% url 'core:department_achievements' department.slug %}" class="btn btn-primary">View All Achievements</a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Clubs -->
+{% if clubs %}
+<section class="clubs-section">
+    <div class="container">
+        <h2>Department Clubs & Associations</h2>
+        <div class="clubs-grid">
+            {% for club in clubs %}
+            <div class="club-card">
+                <h3>{{ club.name }}</h3>
+                <p>{{ club.description }}</p>
+                <a href="{% url 'core:club_detail' department.slug club.id %}" class="btn btn-sm btn-primary">Learn More</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<style>
+.dept-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--dark-blue));
+    color: var(--white);
+    padding: 80px 0 60px;
+}
+
+.dept-header-content h1 {
+    font-size: 42px;
+    margin: 20px 0 15px;
+}
+
+.hod-section {
+    padding: 60px 0;
+    background: var(--bg-light);
+}
+
+.hod-content {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.hod-photo {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: var(--shadow-lg);
+}
+
+.hod-info h2 {
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.dept-vm {
+    padding: 60px 0;
+}
+
+.program-section, .labs-section, .courses-section, 
+.faculty-section, .achievements-section, .clubs-section {
+    padding: 60px 0;
+}
+
+.program-section {
+    background: var(--bg-light);
+}
+
+.program-card {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.labs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.lab-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.lab-card i {
+    font-size: 40px;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.courses-list {
+    margin-top: 40px;
+}
+
+.course-item {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+}
+
+.faculty-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    margin: 40px 0;
+}
+
+.faculty-card {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.faculty-card img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 15px;
+}
+
+.designation {
+    color: var(--primary-color);
+    font-weight: 600;
+    margin: 5px 0;
+}
+
+.qualification {
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+.achievements-list {
+    margin-top: 40px;
+}
+
+.achievement-item {
+    display: flex;
+    gap: 30px;
+    background: var(--white);
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+}
+
+.achievement-year {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary-color);
+    min-width: 60px;
+}
+
+.clubs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.club-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+section h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: var(--text-dark);
+}
+</style>
+{% endblock %}

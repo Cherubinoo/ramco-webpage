@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Professional Societies - RIT{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Professional Societies</h1>
+        <p>Building Professional Networks</p>
+    </div>
+</section>
+
+<section class="societies-section">
+    <div class="container">
+        <div class="societies-grid">
+            {% for society in societies %}
+            <div class="society-card">
+                {% if society.logo %}
+                <img src="{{ society.logo.url }}" alt="{{ society.name }}" class="society-logo">
+                {% endif %}
+                <h3>{{ society.name }}</h3>
+                <p class="full-name">{{ society.full_name }}</p>
+                <div class="society-stats">
+                    <div class="stat">
+                        <strong>{{ society.faculty_members }}+</strong>
+                        <span>Faculty Members</span>
+                    </div>
+                    <div class="stat">
+                        <strong>{{ society.student_members }}+</strong>
+                        <span>Student Members</span>
+                    </div>
+                </div>
+                <p>{{ society.description|truncatewords:30 }}</p>
+                <a href="{% url 'core:society_detail' society.slug %}" class="btn btn-primary btn-sm">Learn More</a>
+            </div>
+            {% empty %}
+            <p>No professional societies available.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<style>
+.page-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--dark-blue));
+    color: var(--white);
+    padding: 100px 0 60px;
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.societies-section {
+    padding: 80px 0;
+}
+
+.societies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+.society-card {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.society-logo {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    margin: 0 auto 20px;
+}
+
+.society-card h3 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.full-name {
+    color: var(--text-light);
+    margin-bottom: 20px;
+}
+
+.society-stats {
+    display: flex;
+    justify-content: space-around;
+    margin: 30px 0;
+    padding: 20px 0;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat strong {
+    font-size: 24px;
+    color: var(--primary-color);
+}
+
+.stat span {
+    font-size: 14px;
+    color: var(--text-light);
+}
+</style>
+{% endblock %}

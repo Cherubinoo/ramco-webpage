@@ -1,0 +1,281 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Ramco Institute of Technology{% endblock %}</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <div class="top-bar-left">
+                    <a href="tel:9443989323"><i class="fas fa-phone"></i> 9443989323</a>
+                    <a href="mailto:rit@ritrjpm.ac.in"><i class="fas fa-envelope"></i> rit@ritrjpm.ac.in</a>
+                </div>
+                <div class="top-bar-right">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <a href="{% url 'core:home' %}" class="logo">
+                    <div class="logo-text">
+                        <span class="logo-main">RIT</span>
+                        <span class="logo-sub">Ramco Institute of Technology</span>
+                    </div>
+                </a>
+                
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="{% url 'core:home' %}">Home</a></li>
+                    
+                    <li class="dropdown">
+                        <a href="{% url 'core:about' %}">About <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="{% url 'core:about' %}">About RIT</a></li>
+                            <li><a href="#">Ramco Group</a></li>
+                            <li><a href="#">Trusts</a></li>
+                            <li><a href="#">Governing Council</a></li>
+                            <li><a href="#">Founder Chairman's Message</a></li>
+                            <li><a href="#">Principal's Message</a></li>
+                            <li><a href="#">Mandatory Disclosure</a></li>
+                            <li><a href="#">Information Brochure</a></li>
+                            <li><a href="#">Quality Policy</a></li>
+                            <li><a href="#">E-Governance</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="dropdown">
+                        <a href="#">Admission <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#">Admission Policy/Eligibility</a></li>
+                            <li><a href="#">Online Enquiry</a></li>
+                            <li><a href="#">Scholarships/Incentives</a></li>
+                            <li><a href="#">Central Government Scholarships</a></li>
+                            <li><a href="#">State Government Scholarships</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="dropdown">
+                        <a href="{% url 'core:departments_list' %}">Departments <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="{% url 'core:departments_list' %}">All Departments</a></li>
+                            <li><a href="#">Civil Engineering</a></li>
+                            <li><a href="#">Computer Science & Engineering</a></li>
+                            <li><a href="#">Electrical & Electronics Engineering</a></li>
+                            <li><a href="#">Electronics & Communication Engineering</a></li>
+                            <li><a href="#">Mechanical Engineering</a></li>
+                            <li><a href="#">CSE (AI & ML)</a></li>
+                            <li><a href="#">B.Tech AI & Data Science</a></li>
+                            <li><a href="#">CSE & Business Systems</a></li>
+                            <li><a href="#">Information Technology</a></li>
+                            <li><a href="#">Science & Humanities</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="dropdown">
+                        <a href="#">Academics <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#">Academic Schedule</a></li>
+                            <li><a href="#">Academic Curriculum & Syllabus</a></li>
+                            <li><a href="#">AU Regulations</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="dropdown">
+                        <a href="{% url 'core:placements' %}">Placements <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="{% url 'core:placements' %}">Training & Placement Centre</a></li>
+                            <li><a href="#">Objectives</a></li>
+                            <li><a href="#">Placement Policy</a></li>
+                            <li><a href="#">Placement Procedure</a></li>
+                            <li><a href="#">Hiring Process</a></li>
+                            <li><a href="#">Placement Training</a></li>
+                            <li><a href="#">Placement List (2016-2025)</a></li>
+                            <li><a href="#">Placement Statistics</a></li>
+                            <li><a href="#">Ideathon</a></li>
+                            <li><a href="#">Placement Prospectus</a></li>
+                            <li><a href="#">Placement MOUs</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="dropdown">
+                        <a href="{% url 'core:infrastructure' %}">Infrastructure <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#">Library</a></li>
+                            <li><a href="#">Hostel</a></li>
+                            <li><a href="#">Transport</a></li>
+                            <li><a href="#">Seminar Hall/Video Conference</a></li>
+                            <li><a href="#">Cafeteria</a></li>
+                            <li><a href="#">Sports</a></li>
+                            <li><a href="#">Gym</a></li>
+                            <li><a href="#">Event Gallery</a></li>
+                            <li><a href="#">Campus Gallery</a></li>
+                            <li><a href="#">Health Centre/Counselling</a></li>
+                            <li><a href="#">Stationery Store</a></li>
+                            <li><a href="#">Outstanding Facilities</a></li>
+                            <li><a href="#">Student Clubs & Societies</a></li>
+                            <li><a href="#">Auditorium</a></li>
+                            <li><a href="#">ATM Facility</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="dropdown">
+                        <a href="#">Activities <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="{% url 'core:achievements_list' %}">Awards & Achievements</a></li>
+                            <li><a href="{% url 'core:professional_societies' %}">Professional Societies</a></li>
+                            <li><a href="#">Clubs & NSS</a></li>
+                            <li><a href="#">EDC/NISP</a></li>
+                            <li><a href="#">College Magazine</a></li>
+                            <li><a href="#">Weekly Newsletter</a></li>
+                            <li><a href="#">IITM PALS</a></li>
+                            <li><a href="#">NCC</a></li>
+                            <li><a href="#">Extension Activities</a></li>
+                            <li><a href="#">RIT-RedHat Academy</a></li>
+                            <li><a href="#">Higher Education Details</a></li>
+                            <li><a href="#">Open Educational Resources (OER)</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="dropdown">
+                        <a href="#">Research <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#">Overview</a></li>
+                            <li><a href="#">RC Policy</a></li>
+                            <li><a href="#">Academic Research</a></li>
+                            <li><a href="#">PhD Awarded</a></li>
+                            <li><a href="#">Publications</a></li>
+                            <li><a href="#">Funded Research</a></li>
+                            <li><a href="#">Sponsored Projects</a></li>
+                            <li><a href="#">IPR</a></li>
+                            <li><a href="#">AU Recognized Research Centres</a></li>
+                            <li><a href="#">AU Recognized Supervisors</a></li>
+                            <li><a href="#">Consultancy</a></li>
+                            <li><a href="#">Research Incentives</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="dropdown">
+                        <a href="#">IIIC <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#">Vision, Mission & Quality Objectives</a></li>
+                            <li><a href="#">Department Level Co-ordinators</a></li>
+                            <li><a href="#">Institute-Industry MoU</a></li>
+                            <li><a href="#">Institute-Institute MoU</a></li>
+                            <li><a href="#">MoU Activities</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="dropdown">
+                        <a href="#">IDEA Lab <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#">Vision of RIT AICTE IDEA LAB</a></li>
+                            <li><a href="#">Members</a></li>
+                            <li><a href="#">Facilities</a></li>
+                            <li><a href="#">Activities/Events</a></li>
+                            <li><a href="#">Tender Details</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li><a href="{% url 'core:alumni' %}">Alumni</a></li>
+                    <li><a href="{% url 'core:contact' %}">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About RIT</h3>
+                    <p>Ramco Institute of Technology is founded by Shri P.A.C. Ramasamy Raja, the founder Chairman of Ramco Group. The institute is approved by AICTE and affiliated to Anna University, Chennai.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="{% url 'core:about' %}">About Us</a></li>
+                        <li><a href="{% url 'core:departments_list' %}">Departments</a></li>
+                        <li><a href="{% url 'core:placements' %}">Placements</a></li>
+                        <li><a href="{% url 'core:infrastructure' %}">Infrastructure</a></li>
+                        <li><a href="{% url 'core:alumni' %}">Alumni</a></li>
+                        <li><a href="{% url 'core:contact' %}">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Departments</h3>
+                    <ul>
+                        <li><a href="#">Computer Science & Engineering</a></li>
+                        <li><a href="#">Information Technology</a></li>
+                        <li><a href="#">Electronics & Communication</a></li>
+                        <li><a href="#">Electrical & Electronics</a></li>
+                        <li><a href="#">Mechanical Engineering</a></li>
+                        <li><a href="#">Civil Engineering</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> North Venganallur, Rajapalayam - 626117</li>
+                        <li><i class="fas fa-phone"></i> 9443989323</li>
+                        <li><i class="fas fa-envelope"></i> rit@ritrjpm.ac.in</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Ramco Institute of Technology. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
