@@ -60,3 +60,4 @@ Access the admin panel at http://localhost:8000/admin to manage:
 - `core/` - Core app with models and views
 - `templates/` - HTML templates
 - `static/` - CSS, JS, and images
+"# ramco-webpage" 
